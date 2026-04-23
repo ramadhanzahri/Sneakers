@@ -13,6 +13,14 @@ import { AllProductsPage } from './pages/AllProductsPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { OrdersPage } from './pages/OrdersPage';
+import { ContactPage } from './pages/ContactPage';
+import { AboutPage } from './pages/AboutPage';
+import { MenPage } from './pages/MenPage';
+import { WomenPage } from './pages/WomenPage';
+import { KidsPage } from './pages/KidsPage';
+import { SalePage } from './pages/SalePage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -71,6 +79,14 @@ function App() {
               <Route path="/products/:id" element={<ProductDetailPage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/dashboard/orders" element={<OrdersPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/men" element={<MenPage />} />
+              <Route path="/women" element={<WomenPage />} />
+              <Route path="/kids" element={<KidsPage />} />
+              <Route path="/sale" element={<SalePage />} />
             </Routes>
           </main>
           <Footer />

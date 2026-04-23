@@ -16,19 +16,29 @@ export function Footer() {
         {/* Links Column 1 */}
         <div className="flex flex-col space-y-4">
           {['About Us', 'Shop', 'New Arrivals', 'Brands'].map(link => (
-            <a key={link} href="#" className="font-sans text-xs font-semibold uppercase tracking-[0.1em] text-on-surface-variant hover:text-primary-container transition-colors">
+            <a key={link} href={link === 'About Us' ? '/about' : '#'} className="font-sans text-xs font-semibold uppercase tracking-[0.1em] text-on-surface-variant hover:text-primary-container transition-colors">
               {link}
             </a>
           ))}
         </div>
-        
+
         {/* Links Column 2 */}
         <div className="flex flex-col space-y-4">
           {['Support', 'Shipping & Returns', 'FAQ', 'Contact'].map(link => (
-            <a key={link} href="#" className="font-sans text-xs font-semibold uppercase tracking-[0.1em] text-on-surface-variant hover:text-primary-container transition-colors">
+            <a key={link} href={link === 'Contact' ? '/contact' : '#'} className="font-sans text-xs font-semibold uppercase tracking-[0.1em] text-on-surface-variant hover:text-primary-container transition-colors">
               {link}
             </a>
           ))}
+        </div>
+
+        {/* Dashboard Link */}
+        <div className="flex flex-col space-y-4">
+          <a href="/dashboard" className="font-sans text-xs font-semibold uppercase tracking-[0.1em] text-on-surface-variant hover:text-primary-container transition-colors">
+            Dashboard
+          </a>
+          <a href="/dashboard/orders" className="font-sans text-xs font-semibold uppercase tracking-[0.1em] text-on-surface-variant hover:text-primary-container transition-colors">
+            My Orders
+          </a>
         </div>
         
         {/* Payment/Socials */}

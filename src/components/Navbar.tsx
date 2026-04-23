@@ -16,6 +16,13 @@ export function Navbar({ isDarkMode, toggleDarkMode }: NavbarProps) {
   const location = useLocation();
 
   const isHomePage = location.pathname === '/';
+  const currentPath = location.pathname;
+
+  // Helper to check if nav link should be active
+  const isActive = (href: string) => {
+    if (href === '/') return currentPath === '/';
+    return currentPath.startsWith(href);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,11 +33,12 @@ export function Navbar({ isDarkMode, toggleDarkMode }: NavbarProps) {
   }, []);
 
   const navLinks = [
-    { label: 'Men', href: '/products' },
-    { label: 'Women', href: '/products' },
-    { label: 'Kids', href: '/products' },
-    { label: 'New Arrivals', href: '/products' },
-    { label: 'Sale', href: '/products' },
+    { label: 'Home', href: '/', icon: null },
+    { label: 'Dashboard', href: '/dashboard', icon: null },
+    { label: 'Men', href: '/men', icon: null },
+    { label: 'Women', href: '/women', icon: null },
+    { label: 'Kids', href: '/kids', icon: null },
+    { label: 'Sale', href: '/sale', icon: null },
   ];
 
   return (
@@ -52,21 +60,24 @@ export function Navbar({ isDarkMode, toggleDarkMode }: NavbarProps) {
 
         {/* Navigation Links (Desktop) */}
         <div className="hidden md:flex space-x-8">
-          {navLinks.map((item) => (
-            <Link
-              key={item.label}
-              to={item.href}
-              className={`font-sans tracking-tight text-sm font-medium transition-all duration-200 hover:scale-105 active:scale-95 ${
-                item.label === 'New Arrivals'
-                  ? 'text-primary-container border-b-2 border-primary-container pb-1'
-                  : isScrolled || !isHomePage
-                    ? 'text-on-surface-variant hover:text-on-surface'
-                    : 'text-white/80 hover:text-white'
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navLinks.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.label}
+                to={item.href}
+                className={`font-sans tracking-tight text-sm font-medium transition-all duration-200 hover:scale-105 active:scale-95 ${
+                  active
+                    ? 'text-primary-container border-b-2 border-primary-container pb-1'
+                    : isScrolled || !isHomePage
+                      ? 'text-on-surface-variant hover:text-on-surface'
+                      : 'text-white/80 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Trailing Icons */}
@@ -130,17 +141,20 @@ export function Navbar({ isDarkMode, toggleDarkMode }: NavbarProps) {
             className="md:hidden bg-surface border-b border-outline-variant/30 overflow-hidden"
           >
             <div className="px-8 py-4 flex flex-col space-y-4">
-              {navLinks.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.href}
-                  className={`font-sans tracking-tight text-base font-medium ${
-                    item.label === 'New Arrivals' ? 'text-primary-container' : 'text-on-surface'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {navLinks.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.href}
+                    className={`font-sans tracking-tight text-base font-medium ${
+                      active ? 'text-primary-container' : 'text-on-surface'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
               <Link to="/cart" className="font-sans tracking-tight text-base font-medium text-on-surface flex items-center gap-2">
                 <ShoppingCart size={18} /> Cart ({totalItems})
               </Link>
